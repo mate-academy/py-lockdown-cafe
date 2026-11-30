@@ -1,9 +1,10 @@
+from typing import Any
 from app.errors import VaccineError
 from app.errors import NotWearingMaskError
 import app.cafe
 
 
-def go_to_cafe(friends: list, cafe: app.cafe.Cafe) -> str:
+def go_to_cafe(friends: list[dict[str, Any]], cafe: app.cafe.Cafe) -> str:
     masks_to_buy = 0
     for element in friends:
         try:
