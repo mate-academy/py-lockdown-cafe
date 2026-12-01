@@ -1,8 +1,9 @@
 from datetime import date
 
-from app.errors import (NotVaccinatedError,
-                        OutdatedVaccineError,
-                        NotWearingMaskError)
+from app.errors import (
+    NotWearingMaskError,
+    OutdatedVaccineError,
+    NotVaccinatedError)
 
 
 class Cafe:
@@ -13,8 +14,8 @@ class Cafe:
     def visit_cafe(self, visitor: dict) -> str:
         if "vaccine" not in visitor:
             raise NotVaccinatedError("Visitor is not vaccinated")
-        elif visitor["vaccine"]["expiration_date"] < date.today():
+        if visitor["vaccine"]["expiration_date"] < date.today():
             raise OutdatedVaccineError("Vaccine is outdated")
-        elif visitor["wearing_a_mask"] is False:
+        if visitor["wearing_a_mask"] is False:
             raise NotWearingMaskError("Visitor is not wearing a mask")
         return f"Welcome to {self.name}"
