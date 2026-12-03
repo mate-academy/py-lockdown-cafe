@@ -58,9 +58,7 @@ kfc = Cafe("KFC")
 visitor = {
     "name": "Paul",
     "age": 23,
-    "vaccine": {
-        "expiration_date": datetime.date.today()
-    },
+    "vaccine": {"expiration_date": datetime.date.today()},
     "wearing_a_mask": True
 }
 kfc.visit_cafe(visitor) == "Welcome to KFC"
