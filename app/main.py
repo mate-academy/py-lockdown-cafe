@@ -2,7 +2,7 @@ from app import cafe
 from app.errors import VaccineError, NotWearingMaskError
 
 
-def go_to_cafe(friends: list, cafe: cafe.Cafe) -> str:
+def go_to_cafe(friends: list[dict], cafe: cafe.Cafe) -> str:
     """
     Takes a list of friends and a cafe,
     and returns if they can go to cafe
