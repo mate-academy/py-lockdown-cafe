@@ -23,17 +23,17 @@ class Cafe:
 
         except KeyError:
             raise NotVaccinatedError(
-                f'{visitor["name"]} is not vaccinated.'
+                f"{visitor['name']} is not vaccinated."
             )
 
         if exp_date < datetime.date.today():
             raise OutdatedVaccineError(
-                f'{visitor["name"]}\'s vaccine has expired.'
+                f"{visitor['name']}\'s vaccine has expired."
             )
 
         if visitor["wearing_a_mask"] is False:
             raise NotWearingMaskError(
-                f'{visitor["name"]} doesn\'t have a mask'
+                f"{visitor['name']} doesn\'t have a mask"
             )
 
         return f"Welcome to {self.name}"
