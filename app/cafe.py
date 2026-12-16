@@ -1,4 +1,5 @@
 import datetime
+from typing import Any
 
 from app.errors import (
     NotVaccinatedError,
@@ -11,7 +12,7 @@ class Cafe:
     def __init__(self, name: str) -> None:
         self.name = name
 
-    def visit_cafe(self, visitor: dict) -> str:
+    def visit_cafe(self, visitor: dict[str, Any]) -> str:
         visitor_name = visitor.get("name", "Visitor")
 
         if "vaccine" not in visitor:
