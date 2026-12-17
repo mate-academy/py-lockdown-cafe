@@ -1,9 +1,7 @@
-
-from app.cafe import Cafe
 from app.errors import VaccineError, NotWearingMaskError
 
 
-def go_to_cafe(friends: list[dict], cafe: Cafe) -> str:
+def go_to_cafe(friends: list[dict], cafe: "Cafe") -> str:
     has_mask_problem = False
 
     for friend in friends:
