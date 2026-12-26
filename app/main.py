@@ -1,6 +1,7 @@
 from .errors import (NotVaccinatedError,
                      OutdatedVaccineError,
-                     NotWearingMaskError)
+                     NotWearingMaskError,
+                     VaccineError)
 from .cafe import Cafe
 
 
@@ -13,7 +14,7 @@ def go_to_cafe(friends: list, cafe: Cafe) -> None | str:
             except NotWearingMaskError:
                 masks_to_buy += 1
 
-    except (NotVaccinatedError, OutdatedVaccineError):
+    except VaccineError:
         return "All friends should be vaccinated"
 
     if masks_to_buy > 0:
