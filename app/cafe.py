@@ -9,7 +9,7 @@ class Cafe:
         self.name = name
 
     def visit_cafe(self, visitor: dict) -> str:
-        if visitor.get("vaccine") is None:
+        if "vaccine" not in visitor:
             raise NotVaccinatedError("Visitor is not vaccinated")
 
         elif visitor["vaccine"]["expiration_date"] < datetime.date.today():
