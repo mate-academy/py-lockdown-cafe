@@ -1,11 +1,9 @@
-from .errors import (NotVaccinatedError,
-                     OutdatedVaccineError,
-                     NotWearingMaskError,
+from .errors import (NotWearingMaskError,
                      VaccineError)
 from .cafe import Cafe
 
 
-def go_to_cafe(friends: list, cafe: Cafe) -> None | str:
+def go_to_cafe(friends: list, cafe: Cafe) -> str:
     masks_to_buy = 0
     try:
         for friend in friends:
