@@ -1,18 +1,17 @@
 from app.cafe import Cafe
 from app.errors import (
-    NotVaccinatedError,
     NotWearingMaskError,
-    OutdatedVaccineError
+    VaccineError
 )
 
 
-def go_to_cafe(friends: list, cafe: Cafe) -> str:
+def go_to_cafe(friends: list[dict], cafe: Cafe) -> str:
     masks_to_buy = 0
 
     for friend in friends:
         try:
             cafe.visit_cafe(visitor=friend)
-        except (NotVaccinatedError, OutdatedVaccineError):
+        except VaccineError:
             return "All friends should be vaccinated"
         except NotWearingMaskError:
             masks_to_buy += 1
