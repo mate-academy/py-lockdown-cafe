@@ -19,11 +19,7 @@ def go_to_cafe(friends: list[dict], cafe: Cafe) -> str:
         return "All friends should be vaccinated"
 
     if any(isinstance(error, NotWearingMaskError) for error in errors):
-        return (
-            f"Friends should buy "
-            f"{sum(
-                1 for item in errors 
-                if isinstance(item, NotWearingMaskError)
-            )} "
-            f"masks"
+        return "Friends should buy {} masks".format(
+            sum(1 for item in errors if isinstance(item, NotWearingMaskError))
         )
+
