@@ -1,11 +1,12 @@
 import datetime
 from app.errors import NotVaccinatedError, OutdatedVaccineError, NotWearingMaskError
+from typing import Any
 
 class Cafe:
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
 
-    def visit_cafe(self, visitor: dict):
+    def visit_cafe(self, visitor: dict) -> Any:
 
         if "vaccine" not in visitor:
             raise NotVaccinatedError
