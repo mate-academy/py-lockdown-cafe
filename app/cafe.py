@@ -1,6 +1,9 @@
 import datetime
-from app.errors import NotVaccinatedError, OutdatedVaccineError, NotWearingMaskError
+from app.errors import (NotVaccinatedError,
+                        OutdatedVaccineError,
+                        NotWearingMaskError)
 from typing import Any
+
 
 class Cafe:
     def __init__(self, name: str) -> None:
