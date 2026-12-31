@@ -13,8 +13,12 @@ class Cafe:
         if visitor["vaccine"]["expiration_date"] < datetime.date.today():
             raise OutdatedVaccineError
 
-        if "wearing_a_mask" not in visitor or visitor["wearing_a_mask"] is False:
+        if ("wearing_a_mask" not in visitor
+                or visitor["wearing_a_mask"] is False):
             raise NotWearingMaskError
 
-        if "vaccine" in visitor and visitor["vaccine"]["expiration_date"] >= datetime.date.today() and visitor["wearing_a_mask"] is True:
+        if ("vaccine" in visitor
+                and visitor["vaccine"]["expiration_date"]
+                >= datetime.date.today()
+                and visitor["wearing_a_mask"] is True):
             return f"Welcome to {self.name}"

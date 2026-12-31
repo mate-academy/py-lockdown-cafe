@@ -1,7 +1,8 @@
 from app.cafe import Cafe
 from app.errors import VaccineError, NotWearingMaskError
 
-def go_to_cafe(friends: list[dict], cafe: Cafe):
+
+def go_to_cafe(friends: list[dict], cafe: Cafe) -> str:
     errors = []
     for friend in friends:
         try:
@@ -18,4 +19,7 @@ def go_to_cafe(friends: list[dict], cafe: Cafe):
         return "All friends should be vaccinated"
 
     if any(isinstance(error, NotWearingMaskError) for error in errors):
-        return f"Friends should buy {sum(1 for item in errors if isinstance(item, NotWearingMaskError))} masks"
+        return (f"Friends should buy "
+                f"{sum(1 for item in errors 
+                       if isinstance(item, NotWearingMaskError))} "
+                f"masks")
